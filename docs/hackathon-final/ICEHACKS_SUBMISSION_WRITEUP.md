@@ -134,6 +134,8 @@ Personal modules — Trusted Contacts, Medical ID, Preparedness checklist — co
 
 **Honest limitations:** `localStorage` is not encrypted; offline coverage is limited to the `/offline-brain` scope; content is curated but not clinically certified; the app is not deployed publicly at the time of writing.
 
+**Verification status (13 Nov 2026, local production build of commit `b130f45`):** typecheck, lint, 19 test files / 73 tests and the production build all pass; all ten public routes load with no console errors, no failed requests and no horizontal overflow at 1440 px or 390 px; the Command Center countdown reaches `READY_TO_CONTACT` with no `tel:` link in practice mode; the AI route returns 200 and renders the labelled safe fallback; `/offline-brain` reaches `Required resources verified: 2/2` and survives a reload with the network cut. Ten genuine screenshots are in `docs/hackathon-final/screenshots/`. The public repository URL and public deployment URL are still pending — no remote is configured and no host credentials are available in this environment, so neither is claimed here.
+
 ---
 
 ## 11. Future improvements

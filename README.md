@@ -120,7 +120,8 @@ Manual offline check: open `/offline-brain` → **Prepare for offline access** �
 ## 9. Screenshots / demo
 
 - Submission pack: `docs/hackathon-final/` — audit, three-minute demo script, submission write-up and checklist.
-- Screenshots to add: Command Center countdown, First Aid protocol detail, AI result with source badge, Offline Brain showing `Required resources verified: 2/2`.
+- Screenshots in `docs/hackathon-final/screenshots/`, captured from the production build at 1440×900 with demo-only data (13 Nov 2026): homepage, Command Center countdown, First Aid search, Choking protocol detail, AI result and its medical source references, Offline Brain readiness, offline protocol library, preparedness, and an offline reload with the network cut.
+- No demo video has been recorded yet; `docs/hackathon-final/THREE_MINUTE_DEMO_SCRIPT.md` is the timed script for it.
 
 ## 10. Safety and boundaries (non-negotiable)
 
