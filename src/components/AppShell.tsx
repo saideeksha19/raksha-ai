@@ -41,7 +41,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen flex flex-col">
       <header className="sticky top-0 z-40 border-b border-white/10 bg-navy-950/90 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-3 min-w-0">
+          <div className="flex min-w-0 shrink-0 items-center gap-3">
             <Link href="/" className="flex items-center gap-2 shrink-0">
               <ShieldAlert className="text-emergency h-6 w-6" aria-hidden />
               <div className="leading-tight">
@@ -62,7 +62,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
 
-          <nav className="hidden xl:flex items-center gap-1" aria-label="Primary">
+          <nav className="hidden xl:flex shrink-0 items-center gap-1" aria-label="Primary">
             {nav.map((item) => {
               const active = pathname === item.href || pathname.startsWith(item.href + "/");
               return (
@@ -70,7 +70,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition",
+                    "flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] transition",
                     active
                       ? "bg-white/10 text-white"
                       : "text-slate-300 hover:bg-white/5 hover:text-slate-100"
@@ -90,7 +90,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 <StatusBadge tone="danger"><WifiOff className="h-3.5 w-3.5" aria-hidden /> OFFLINE</StatusBadge>
               ) : null}
             </div>
-            <Link href="/command-center" className="btn-primary hidden md:inline-flex text-sm px-3 py-2">
+            <Link href="/command-center" className="btn-primary hidden md:inline-flex xl:hidden text-sm px-3 py-2">
               Command Center
             </Link>
             <button
