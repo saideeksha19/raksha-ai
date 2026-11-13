@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import { Alert } from "@/components/ui/Alert";
-import { ShieldIllustration } from "@/components/home/ShieldIllustration";
+import { HeroArtwork } from "@/components/home/HeroArtwork";
 
 const tiles = [
   { href: "/ai-intelligence", title: "AI Guidance", icon: Bot },
@@ -182,16 +182,8 @@ export default function Home() {
               </ul>
             </div>
 
-            <div className="relative overflow-hidden rounded-2xl border border-line bg-cream-50">
-              <ShieldIllustration className="h-full w-full object-cover" />
-              <div className="absolute left-4 top-4 rounded-xl border border-line bg-white/95 px-3 py-2 shadow-card">
-                <p className="text-[11px] uppercase tracking-wide text-ink-soft">Emergency readiness</p>
-                <p className="text-sm font-semibold text-sage-700">Protocols cached locally</p>
-              </div>
-              <div className="absolute bottom-4 right-4 rounded-xl border border-line bg-white/95 px-3 py-2 shadow-card">
-                <p className="text-[11px] uppercase tracking-wide text-ink-soft">If there is danger</p>
-                <p className="text-sm font-semibold text-emergency">Call 112 (India)</p>
-              </div>
+            <div className="flex items-center justify-center overflow-hidden rounded-2xl border border-line bg-cream-50">
+              <HeroArtwork />
             </div>
           </div>
         </section>
