@@ -61,7 +61,7 @@ export default function ContactsClient() {
           <StatusBadge tone="warning">No automatic calls/SMS</StatusBadge>
         </div>
         <h1 className="text-3xl font-semibold">Trusted Contacts</h1>
-        <p className="text-slate-300">Keep a local list of people you may want to contact in an emergency. This helps you prepare and share information manually when you choose.</p>
+        <p className="text-ink-muted">Keep a local list of people you may want to contact in an emergency. This helps you prepare and share information manually when you choose.</p>
         <Alert variant="info" title="Privacy notice">
           Contacts are saved only in this browser&apos;s local storage on this device. They are not uploaded by this module. This app does not send SMS, place calls, or message contacts automatically — any call or message is always your action outside this list.
         </Alert>
@@ -73,20 +73,20 @@ export default function ContactsClient() {
           {error ? <Alert variant="danger" title="Please check the form">{error}</Alert> : null}
           {notice ? <Alert variant="success" title="Saved locally">{notice}</Alert> : null}
           <label className="block text-sm">
-            <span className="mb-1 block font-medium text-slate-200">Name *</span>
-            <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full rounded-lg border border-white/15 bg-navy-950 px-3 py-2" required minLength={2} maxLength={80} />
+            <span className="mb-1 block font-medium text-ink">Name *</span>
+            <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full rounded-lg border border-line-strong bg-navy-950 px-3 py-2" required minLength={2} maxLength={80} />
           </label>
           <label className="block text-sm">
-            <span className="mb-1 block font-medium text-slate-200">Phone *</span>
-            <input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full rounded-lg border border-white/15 bg-navy-950 px-3 py-2" required placeholder="e.g. +91 98765 43210" />
+            <span className="mb-1 block font-medium text-ink">Phone *</span>
+            <input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full rounded-lg border border-line-strong bg-navy-950 px-3 py-2" required placeholder="e.g. +91 98765 43210" />
           </label>
           <label className="block text-sm">
-            <span className="mb-1 block font-medium text-slate-200">Relationship *</span>
-            <input value={form.relationship} onChange={(e) => setForm({ ...form, relationship: e.target.value })} className="w-full rounded-lg border border-white/15 bg-navy-950 px-3 py-2" required placeholder="e.g. Parent, Friend, Neighbor" />
+            <span className="mb-1 block font-medium text-ink">Relationship *</span>
+            <input value={form.relationship} onChange={(e) => setForm({ ...form, relationship: e.target.value })} className="w-full rounded-lg border border-line-strong bg-navy-950 px-3 py-2" required placeholder="e.g. Parent, Friend, Neighbor" />
           </label>
           <label className="block text-sm">
-            <span className="mb-1 block font-medium text-slate-200">Notes (optional)</span>
-            <textarea value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} className="w-full rounded-lg border border-white/15 bg-navy-950 px-3 py-2" rows={3} maxLength={300} placeholder="Any helpful note (kept local)" />
+            <span className="mb-1 block font-medium text-ink">Notes (optional)</span>
+            <textarea value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} className="w-full rounded-lg border border-line-strong bg-navy-950 px-3 py-2" rows={3} maxLength={300} placeholder="Any helpful note (kept local)" />
           </label>
           <div className="flex flex-wrap gap-2">
             <button type="submit" className="btn-primary">{editingId ? "Update contact" : "Save contact"}</button>
@@ -97,27 +97,32 @@ export default function ContactsClient() {
         <div className="card p-5 space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-semibold">Saved contacts</h2>
-            <span className="text-sm text-slate-400">{sorted.length} contact{sorted.length === 1 ? "" : "s"}</span>
+            <span className="text-sm text-ink-muted">{sorted.length} contact{sorted.length === 1 ? "" : "s"}</span>
           </div>
           {sorted.length === 0 ? (
-            <p className="text-sm text-slate-300 rounded-lg border border-dashed border-white/15 p-4">No contacts saved yet. Add trusted people you may want to reach manually in an emergency.</p>
+            <p className="text-sm text-ink-muted rounded-lg border border-dashed border-line-strong p-4">No contacts saved yet. Add trusted people you may want to reach manually in an emergency.</p>
           ) : (
             <ul className="space-y-2">
               {sorted.map((c) => (
-                <li key={c.id} className="rounded-lg border border-white/10 bg-navy-950/40 p-3">
+                <li key={c.id} className="rounded-xl border border-line bg-cream-50 p-3">
                   <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div>
-                      <p className="font-semibold text-slate-100">{c.name}</p>
-                      <p className="text-sm text-slate-300">{c.relationship} • <a className="text-sky-300 underline" href={`tel:${c.phone.replace(/\s/g, "")}`}>{c.phone}</a></p>
-                      {c.notes ? <p className="mt-1 text-sm text-slate-400">{c.notes}</p> : null}
-                      <p className="mt-1 text-xs text-slate-500">Updated {new Date(c.updatedAt).toLocaleString()}</p>
+                    <div className="flex items-start gap-3">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sage-100 text-sm font-semibold text-sage-800">
+                        {c.name.trim().slice(0, 1).toUpperCase()}
+                      </span>
+                      <div>
+                      <p className="font-semibold text-ink">{c.name}</p>
+                      <p className="text-sm text-ink-muted">{c.relationship} • <a className="text-sage-600 underline" href={`tel:${c.phone.replace(/\s/g, "")}`}>{c.phone}</a></p>
+                      {c.notes ? <p className="mt-1 text-sm text-ink-muted">{c.notes}</p> : null}
+                      <p className="mt-1 text-xs text-ink-soft">Updated {new Date(c.updatedAt).toLocaleString()}</p>
+                      </div>
                     </div>
                     <div className="flex gap-2">
                       <button type="button" className="btn-secondary text-sm" onClick={() => onEdit(c)}>Edit</button>
                       <button type="button" className="btn-secondary text-sm" onClick={() => onDelete(c.id)}>Delete</button>
                     </div>
                   </div>
-                  <p className="mt-2 text-xs text-slate-400">Calling uses your device&apos;s dialer only when you tap the number. This app does not auto-call or auto-message.</p>
+                  <p className="mt-2 text-xs text-ink-muted">Calling uses your device&apos;s dialer only when you tap the number. This app does not auto-call or auto-message.</p>
                 </li>
               ))}
             </ul>

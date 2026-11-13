@@ -3,10 +3,10 @@ import { cn } from "@/lib/utils";
 type Variant = "info" | "warning" | "danger" | "success";
 
 const styles: Record<Variant, string> = {
-  info: "border-sky-400/25 bg-sky-500/10 text-sky-100",
-  warning: "border-amber-400/25 bg-amber-500/10 text-amber-100",
-  danger: "border-emergency/40 bg-emergency/10 text-red-100",
-  success: "border-emerald-400/25 bg-emerald-500/10 text-emerald-100",
+  info: "border-sage-200 bg-sage-50 text-sage-900",
+  warning: "border-coral-200 bg-coral-50 text-coral-700",
+  danger: "border-red-200 bg-red-50 text-red-800",
+  success: "border-sage-200 bg-sage-50 text-sage-800",
 };
 
 export function Alert({
@@ -25,10 +25,10 @@ export function Alert({
   return (
     <div
       role={role}
-      className={cn("rounded-lg border px-4 py-3 text-sm", styles[variant], className)}
+      className={cn("rounded-xl border px-4 py-3 text-sm", styles[variant], className)}
     >
-      {title ? <div className="font-semibold mb-1">{title}</div> : null}
-      <div className="text-sm/6 opacity-95">{children}</div>
+      {title ? <div className="mb-1 font-semibold">{title}</div> : null}
+      <div className="text-sm/6">{children}</div>
     </div>
   );
 }

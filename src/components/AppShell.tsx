@@ -16,6 +16,10 @@ import {
   X,
   Wifi,
   WifiOff,
+  ShieldCheck,
+  Lock,
+  HeartPulse,
+  MapPin,
 } from "lucide-react";
 import { useOnlineStatus } from "@/lib/useOnlineStatus";
 import { StatusBadge } from "@/components/ui/StatusBadge";
@@ -32,37 +36,48 @@ const nav = [
   { href: "/playground", label: "Evaluator Playground", icon: FlaskConical },
 ];
 
+const trustStrip = [
+  { icon: ShieldCheck, title: "Trusted & Verified", sub: "First-Aid Protocols" },
+  { icon: HeartPulse, title: "Offline-First", sub: "Access" },
+  { icon: Lock, title: "Privacy Focused", sub: "No Unnecessary Data" },
+  { icon: MapPin, title: "For a Safer India", sub: "112 in emergencies" },
+];
+
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const connectivity = useOnlineStatus();
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-navy-950/90 backdrop-blur">
+    <div className="flex min-h-screen flex-col">
+      <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex min-w-0 shrink-0 items-center gap-3">
-            <Link href="/" className="flex items-center gap-2 shrink-0">
-              <ShieldAlert className="text-emergency h-6 w-6" aria-hidden />
-              <div className="leading-tight">
-                <div className="font-semibold text-sm sm:text-base">Raksha AI</div>
-                <div className="text-[11px] sm:text-xs text-slate-400">When Every Second Matters</div>
-              </div>
+            <Link href="/" className="flex shrink-0 items-center gap-2.5">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sage-100 text-sage-700">
+                <ShieldCheck className="h-6 w-6" aria-hidden />
+              </span>
+              <span className="leading-tight">
+                <span className="block text-[17px] font-semibold tracking-tight text-ink">
+                  Raksha <span className="text-sage-600">AI</span>
+                </span>
+                <span className="block text-[11px] text-ink-soft">When Every Second Matters</span>
+              </span>
             </Link>
-            <div className="hidden sm:block" aria-live="polite">
+            <div className="hidden lg:block" aria-live="polite">
               {connectivity === "online" ? (
                 <StatusBadge tone="success" className="whitespace-nowrap">
-                  <Wifi className="h-3.5 w-3.5" aria-hidden /> ONLINE
+                  <Wifi className="h-3.5 w-3.5" aria-hidden /> Online
                 </StatusBadge>
               ) : (
-                <StatusBadge tone="danger" className="whitespace-nowrap">
-                  <WifiOff className="h-3.5 w-3.5" aria-hidden /> OFFLINE
+                <StatusBadge tone="warning" className="whitespace-nowrap">
+                  <WifiOff className="h-3.5 w-3.5" aria-hidden /> Offline
                 </StatusBadge>
               )}
             </div>
           </div>
 
-          <nav className="hidden xl:flex shrink-0 items-center gap-1" aria-label="Primary">
+          <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Primary">
             {nav.map((item) => {
               const active = pathname === item.href || pathname.startsWith(item.href + "/");
               return (
@@ -72,8 +87,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                   className={cn(
                     "flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] transition",
                     active
-                      ? "bg-white/10 text-white"
-                      : "text-slate-300 hover:bg-white/5 hover:text-slate-100"
+                      ? "bg-sage-50 font-medium text-sage-800"
+                      : "text-ink-muted hover:bg-cream-50 hover:text-ink"
                   )}
                   aria-current={active ? "page" : undefined}
                 >
@@ -85,17 +100,17 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           </nav>
 
           <div className="flex items-center gap-2">
-            <div className="sm:hidden" aria-live="polite">
+            <div className="lg:hidden" aria-live="polite">
               {connectivity === "offline" ? (
-                <StatusBadge tone="danger"><WifiOff className="h-3.5 w-3.5" aria-hidden /> OFFLINE</StatusBadge>
+                <StatusBadge tone="warning"><WifiOff className="h-3.5 w-3.5" aria-hidden /> Offline</StatusBadge>
               ) : null}
             </div>
-            <Link href="/command-center" className="btn-primary hidden md:inline-flex xl:hidden text-sm px-3 py-2">
+            <Link href="/command-center" className="btn-primary hidden text-sm md:inline-flex xl:hidden">
               Command Center
             </Link>
             <button
               type="button"
-              className="xl:hidden btn-secondary p-2"
+              className="btn-secondary p-2 xl:hidden"
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               aria-controls="mobile-nav"
@@ -109,10 +124,10 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         {open ? (
           <nav
             id="mobile-nav"
-            className="xl:hidden border-t border-white/10 bg-navy-950"
+            className="border-t border-line bg-white xl:hidden"
             aria-label="Mobile"
           >
-            <div className="mx-auto max-w-7xl px-4 py-3 grid gap-1 sm:grid-cols-2 sm:px-6">
+            <div className="mx-auto grid max-w-7xl gap-1 px-4 py-3 sm:grid-cols-2 sm:px-6">
               {nav.map((item) => {
                 const active = pathname === item.href || pathname.startsWith(item.href + "/");
                 return (
@@ -122,7 +137,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                     onClick={() => setOpen(false)}
                     className={cn(
                       "flex items-center gap-3 rounded-lg px-3 py-3 text-sm",
-                      active ? "bg-white/10 text-white" : "text-slate-300 hover:bg-white/5 hover:text-white"
+                      active ? "bg-sage-50 font-medium text-sage-800" : "text-ink-muted hover:bg-cream-50 hover:text-ink"
                     )}
                     aria-current={active ? "page" : undefined}
                   >
@@ -137,8 +152,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       </header>
 
       {connectivity === "offline" ? (
-        <div className="border-b border-amber-400/20 bg-amber-500/10">
-          <div className="mx-auto max-w-7xl px-4 py-2 text-sm text-amber-100 sm:px-6" role="status">
+        <div className="border-b border-coral-200 bg-coral-50">
+          <div className="mx-auto max-w-7xl px-4 py-2 text-sm text-coral-700 sm:px-6" role="status">
             You appear to be offline. Core guidance on this page remains available, but AI/network features may be
             limited. In an immediate emergency, contact local emergency services (e.g. 112 in India) if possible.
           </div>
@@ -149,18 +164,33 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         {children}
       </main>
 
-      <footer className="border-t border-white/10 mt-auto">
-        <div className="mx-auto max-w-7xl px-4 py-6 text-sm text-slate-400 sm:px-6">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+      <footer className="mt-auto border-t border-line bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {trustStrip.map((item) => (
+              <li key={item.title} className="flex items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sage-50 text-sage-600">
+                  <item.icon className="h-5 w-5" aria-hidden />
+                </span>
+                <span className="leading-tight">
+                  <span className="block text-sm font-medium text-ink">{item.title}</span>
+                  <span className="block text-xs text-ink-soft">{item.sub}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 flex flex-col gap-2 border-t border-line pt-5 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between">
             <div>Raksha AI — Web (New). Android implementation preserved as historical work.</div>
             <div className="flex gap-4">
-              <Link href="/about" className="hover:text-slate-200">About & Provenance</Link>
-              <Link href="/safety" className="hover:text-slate-200">Safety & Boundaries</Link>
+              <Link href="/about" className="hover:text-sage-700">About &amp; Provenance</Link>
+              <Link href="/safety" className="hover:text-sage-700">Safety &amp; Boundaries</Link>
             </div>
           </div>
-          <p className="mt-3 text-xs text-slate-500">
-            A website cannot guarantee emergency response or replace local emergency services.
+          <p className="mt-3 text-xs text-ink-soft">
+            A website cannot guarantee emergency response or replace local emergency services. Raksha AI never calls,
+            texts or dispatches help on its own.
           </p>
+          <p className="mt-2 text-sm italic text-ink-soft">Raksha AI — Because Preparation Saves Lives.</p>
         </div>
       </footer>
     </div>

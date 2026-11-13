@@ -1,3 +1,4 @@
+import AppShell from "@/components/AppShell";
 import EmergencyCommandCenter from "@/components/command-center/EmergencyCommandCenter";
 
 export const metadata = {
@@ -7,5 +8,9 @@ export const metadata = {
 };
 
 export default function CommandCenterPage() {
-  return <EmergencyCommandCenter />;
+  return (
+    <AppShell>
+      <EmergencyCommandCenter />
+    </AppShell>
+  );
 }

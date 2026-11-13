@@ -38,7 +38,7 @@ export default function PlaygroundClient() {
           <StatusBadge tone="warning">No real calls or messages</StatusBadge>
         </div>
         <h1 className="text-3xl font-semibold">Evaluator Playground</h1>
-        <p className="text-slate-300">Practice emergency decision-making with safe, simulation-only scenarios. This demonstrates state transitions and safety decisions — it never places calls, sends messages, or dispatches help.</p>
+        <p className="text-ink-muted">Practice emergency decision-making with safe, simulation-only scenarios. This demonstrates state transitions and safety decisions — it never places calls, sends messages, or dispatches help.</p>
         <Alert variant="danger" title="Simulation notice" role="alert">
           This is a training simulation. In a real emergency, call <strong>112</strong> (or your local emergency number) immediately. No button here initiates an actual emergency call, SMS, or dispatch.
         </Alert>
@@ -47,8 +47,8 @@ export default function PlaygroundClient() {
       <section className="card p-5 space-y-4">
         <div className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
           <label className="block text-sm">
-            <span className="mb-1 block font-medium text-slate-200">Scenario</span>
-            <select value={scenarioId} onChange={(e) => { setScenarioId(e.target.value); setStepIndex(0); setDecisions([]); }} className="w-full rounded-lg border border-white/15 bg-navy-950 px-3 py-2 text-slate-100">
+            <span className="mb-1 block font-medium text-ink">Scenario</span>
+            <select value={scenarioId} onChange={(e) => { setScenarioId(e.target.value); setStepIndex(0); setDecisions([]); }} className="w-full rounded-lg border border-line-strong bg-navy-950 px-3 py-2 text-ink">
               {SCENARIOS.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
             </select>
           </label>
@@ -56,13 +56,13 @@ export default function PlaygroundClient() {
         </div>
         {scenario ? (
           <div className="space-y-3">
-            <p className="text-slate-300">{scenario.summary}</p>
-            <p className="text-sm text-slate-400">State: step {Math.min(stepIndex + 1, scenario.steps.length)} of {scenario.steps.length} {done ? "(completed/escalated)" : "(in progress)"}</p>
+            <p className="text-ink-muted">{scenario.summary}</p>
+            <p className="text-sm text-ink-muted">State: step {Math.min(stepIndex + 1, scenario.steps.length)} of {scenario.steps.length} {done ? "(completed/escalated)" : "(in progress)"}</p>
 
             {!done && step ? (
-              <div className="rounded-lg border border-white/10 bg-navy-950/40 p-4 space-y-3">
-                <h2 className="text-lg font-semibold text-slate-100">{step.title}</h2>
-                <p className="text-slate-200">{step.detail}</p>
+              <div className="rounded-lg border border-line bg-navy-950/40 p-4 space-y-3">
+                <h2 className="text-lg font-semibold text-ink">{step.title}</h2>
+                <p className="text-ink">{step.detail}</p>
                 <Alert variant="warning" title="Safety decision point">{step.safety}</Alert>
                 <div className="flex flex-wrap gap-2">
                   <button type="button" className="btn-primary" onClick={() => choose("advance")}>Apply safe action & continue</button>
@@ -71,22 +71,22 @@ export default function PlaygroundClient() {
                 </div>
               </div>
             ) : (
-              <div className="rounded-lg border border-emerald-400/20 bg-emerald-500/10 p-4 space-y-2">
-                <h2 className="text-lg font-semibold text-emerald-100">Simulation complete</h2>
-                <p className="text-sm text-slate-200">You reached the end of this practice flow. In a real situation, continue following dispatcher/professional guidance and keep safety first. No real emergency service was contacted.</p>
+              <div className="rounded-lg border border-sage-200 bg-sage-50 p-4 space-y-2">
+                <h2 className="text-lg font-semibold text-sage-800">Simulation complete</h2>
+                <p className="text-sm text-ink">You reached the end of this practice flow. In a real situation, continue following dispatcher/professional guidance and keep safety first. No real emergency service was contacted.</p>
               </div>
             )}
 
-            <div className="rounded-lg border border-white/10 bg-navy-950/40 p-4">
-              <h3 className="font-semibold text-slate-100">Decision/state log</h3>
-              {decisions.length === 0 ? <p className="mt-2 text-sm text-slate-400">No decisions yet. Choose an action to see state transitions.</p> : (
-                <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-slate-300">
+            <div className="rounded-lg border border-line bg-navy-950/40 p-4">
+              <h3 className="font-semibold text-ink">Decision/state log</h3>
+              {decisions.length === 0 ? <p className="mt-2 text-sm text-ink-muted">No decisions yet. Choose an action to see state transitions.</p> : (
+                <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-ink-muted">
                   {decisions.map((d, i) => <li key={i}>{d}</li>)}
                 </ol>
               )}
             </div>
           </div>
-        ) : <p className="text-slate-300">No scenarios available.</p>}
+        ) : <p className="text-ink-muted">No scenarios available.</p>}
       </section>
     </div>
   );

@@ -1,3 +1,4 @@
+import AppShell from "@/components/AppShell";
 import { OfflineBrainClient } from "@/components/offline-brain/OfflineBrainClient";
 
 export const metadata = {
@@ -7,5 +8,9 @@ export const metadata = {
 };
 
 export default function OfflineBrainPage() {
-  return <OfflineBrainClient />;
+  return (
+    <AppShell>
+      <OfflineBrainClient />
+    </AppShell>
+  );
 }
