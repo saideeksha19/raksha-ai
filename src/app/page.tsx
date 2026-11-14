@@ -182,7 +182,7 @@ export default function Home() {
               </ul>
             </div>
 
-            <div className="flex items-center justify-center overflow-hidden rounded-2xl border border-line bg-cream-50">
+            <div className="flex items-center justify-center overflow-hidden rounded-2xl border border-line bg-white">
               <HeroArtwork />
             </div>
           </div>

@@ -15,9 +15,9 @@ export function HeroArtwork() {
     return (
       <Image
         src="/hero-shield.png"
-        alt="A soft 3D shield with a medical cross held by a hand, surrounded by SOS, first-aid, location and AI icons"
-        width={1024}
-        height={765}
+        alt="A green shield with a glowing red medical cross and a family protected by cupped hands, surrounded by SOS, siren, location, first-aid kit, AI assistant and a phone showing 112"
+        width={1536}
+        height={1024}
         priority
         className="h-full w-full object-contain"
       />
