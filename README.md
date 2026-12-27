@@ -10,8 +10,8 @@
 
 ## 1. What this is
 
-- **Website only.** This implementation is a responsive, browser-accessible web application in [`web/`](./).
-- **No Android toolchain required for the web app.** No Kotlin/Jetpack Compose/Android SDK/Gradle/Java needed to run `web/`.
+- **Website only.** This implementation is a responsive, browser-accessible web application in the repository root.
+- **No Android toolchain required for the web app.** No Kotlin/Jetpack Compose/Android SDK/Gradle/Java toolchain is required.
 - **Android project is historical and not part of this repository.** The original native Android implementation (`app/`, Gradle files, Android-oriented README) predates this work, informed its concepts, and is deliberately **excluded** from this standalone web repository. Nothing in this repository requires or contains Android code or tooling.
 
 ## 2. Provenance and honesty (disclosure)
@@ -22,7 +22,7 @@ The native Android implementation, its Gradle build configuration, the original 
 
 ### New work (IceHacks 2026 web transformation)
 
-Everything in `web/` is new development for this submission:
+The web application in `src/` is new development for this submission:
 
 - Next.js (TypeScript) web application architecture, UI/UX, routing and modules.
 - Web implementations of: Emergency Command Center (human-controlled, simulation-first), the AI guidance API route (server-side Gemini integration with validation, grounding, safety filtering and deterministic fallback), Offline Emergency Brain (service worker + Cache API foundations), First Aid library, Trusted Contacts, Personal Medical ID, Preparedness checklist and the safe-simulation Evaluator Playground.
@@ -104,7 +104,7 @@ GEMINI_MODEL=
 ```bash
 npm run typecheck   # tsc --noEmit
 npm run lint        # next lint
-npm run test        # Vitest: 19 files / 73 tests
+npm run test        # Run the Vitest test suite
 npm run build       # production build
 ```
 
@@ -117,11 +117,50 @@ Verified on 13 Nov 2026 against a production build:
 
 Manual offline check: open `/offline-brain` → **Prepare for offline access** → confirm `OFFLINE CONTENT READY` and `Required resources verified: 2/2` → go offline (DevTools → Network → Offline, or stop the server) → reload.
 
+Local test run on 27 Dec 2026:
+
+- 68 tests passed and 5 failed across the test suite.
+- All 5 failures were in `src/lib/offline-brain/cache.test.ts`, where the test setup encountered `TypeError: Cannot read properties of undefined (reading 'clear')` at `localStorage.clear()`.
+- These failures remain unresolved. The result does not establish whether the Offline Brain application functionality itself is failing; the test environment/setup needs investigation.
+
 ## 9. Screenshots / demo
 
 - Submission pack: `docs/hackathon-final/` — audit, three-minute demo script, submission write-up and checklist.
-- Screenshots in `docs/hackathon-final/screenshots/`, captured from the production build at 1440×900 with demo-only data (13 Nov 2026): homepage, Command Center countdown, First Aid search, Choking protocol detail, AI result and its medical source references, Offline Brain readiness, offline protocol library, preparedness, and an offline reload with the network cut.
-- No demo video has been recorded yet; `docs/hackathon-final/THREE_MINUTE_DEMO_SCRIPT.md` is the timed script for it.
+
+### Application screenshots
+
+The following screenshots document the application's interface and workflows.
+
+**Core application screenshots**
+
+![Raksha AI homepage](./docs/hackathon-final/screenshots/01-homepage.png)
+![Emergency Command Center](./docs/hackathon-final/screenshots/02-command-center-countdown.png)
+![First Aid library](./docs/hackathon-final/screenshots/03-first-aid-library.png)
+![First Aid choking protocol](./docs/hackathon-final/screenshots/04-first-aid-choking.png)
+![AI guidance](./docs/hackathon-final/screenshots/05-ai-guidance.png)
+![AI source references](./docs/hackathon-final/screenshots/05b-ai-sources.png)
+![Offline Brain](./docs/hackathon-final/screenshots/06-offline-brain.png)
+![Offline protocols](./docs/hackathon-final/screenshots/07-offline-protocols.png)
+![Preparedness checklist](./docs/hackathon-final/screenshots/08-preparedness.png)
+![Offline reload](./docs/hackathon-final/screenshots/09-offline-reload.png)
+
+**Additional screenshots — 27 December 2026**
+
+![Additional application capture 1](./docs/hackathon-final/screenshots/10-capture-130303.png)
+![Additional application capture 2](./docs/hackathon-final/screenshots/11-capture-130610.png)
+![Additional application capture 3](./docs/hackathon-final/screenshots/12-capture-130648.png)
+![Additional application capture 4](./docs/hackathon-final/screenshots/13-capture-130705.png)
+![Additional application capture 5](./docs/hackathon-final/screenshots/14-capture-130740.png)
+![Additional application capture 6](./docs/hackathon-final/screenshots/15-capture-130757.png)
+![Additional application capture 7](./docs/hackathon-final/screenshots/16-capture-130827.png)
+
+### Project demonstration
+
+- **YouTube demo:** https://youtu.be/H15HuIbuRX4?si=9oKpsy3PZeS_KNZG
+- **LinkedIn project post:** https://lnkd.in/p/dEE8vjf7
+- **Demo script:** [`THREE_MINUTE_DEMO_SCRIPT.md`](./docs/hackathon-final/THREE_MINUTE_DEMO_SCRIPT.md)
+
+Submission documentation is available in [`docs/hackathon-final/`](./docs/hackathon-final/).
 
 ## 10. Safety and boundaries (non-negotiable)
 
@@ -152,8 +191,9 @@ Manual offline check: open `/offline-brain` → **Prepare for offline access** �
 
 ## 13. Deployment notes
 
-Vercel-compatible in principle: set the project root to `web/`, add `GEMINI_API_KEY` as a server-side environment variable, build with `npm run build`. **This has not been performed or verified yet.** After deploying, re-check the service worker scope and the offline flow on the deployed origin.
+The Next.js application is located at the repository root. Public deployment has not yet been performed or verified. To deploy, configure the project using the repository root and set `GEMINI_API_KEY` as a server-side environment variable if live AI guidance is required.
 
+After deployment, verify the service worker scope and test the offline experience on the deployed origin.
 ## 14. License
 
 Released under the [MIT License](./LICENSE). The licence covers the application code in this directory. Curated first-aid text remains attributed to its published sources (NHS, NHS inform, St John Ambulance, UK Highway Code Annex 7, European Resuscitation Council 2025 BLS) and those attributions must be preserved. The pre-existing Android project is not part of this repository and is therefore not covered by this licence.
